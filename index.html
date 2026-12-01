@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Text Preview | Dhaarmi Kanjiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="logo" href="#">
+      <span class="logo-mark" aria-hidden="true">DK</span>
+      <span class="logo-text">Dhaarmi <em>Kanjiya</em></span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+    </div>
+  </header>
+  <main id="main">
+    <p class="eyebrow">Practical 2 · DOM manipulation and events</p>
+    <h1>Live text preview</h1>
+    <p class="lead">Type in the form. The card on the right updates as you type. The page checks the fields immediately and can be reset to the starting values.</p>
+    <div class="layout">
+      <form class="card" id="preview-form" novalidate>
+        <label for="full-name">Display name</label>
+        <input id="full-name" name="fullName" type="text" maxlength="60" autocomplete="name" required value="Dhaarmi Kanjiya">
+        <p class="error" id="name-error" hidden></p>
+
+        <label for="role-line">Role or headline</label>
+        <input id="role-line" name="role" type="text" maxlength="80" value="AI &amp; Data Science undergraduate">
+        <p class="error" id="role-error" hidden></p>
+
+        <label for="message">Short message</label>
+        <textarea id="message" name="message" rows="5" maxlength="180" required>A B.S. Artificial Intelligence &amp; Data Science undergraduate at Marwadi University, with a strong interest in Data Science, Artificial Intelligence, and Data Structures &amp; Algorithms.</textarea>
+        <p class="count" id="msg-count"></p>
+        <p class="error" id="msg-error" hidden></p>
+
+        <label for="accent">Card accent</label>
+        <select id="accent" name="accent">
+          <option value="green" selected>Green edge</option>
+          <option value="ivory">Soft ivory edge</option>
+        </select>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="apply-btn" type="submit">Apply changes</button>
+          <button class="btn btn-ghost" id="reset-btn" type="reset">Reset</button>
+        </div>
+      </form>
+
+      <aside class="card preview-card" id="preview-card" data-accent="green" aria-live="polite">
+        <p class="kicker">Live preview</p>
+        <h2 class="preview-name" id="preview-name">Dhaarmi Kanjiya</h2>
+        <p class="preview-role" id="preview-role">AI &amp; Data Science undergraduate</p>
+        <p class="preview-msg" id="preview-msg">A B.S. Artificial Intelligence &amp; Data Science undergraduate at Marwadi University, with a strong interest in Data Science, Artificial Intelligence, and Data Structures &amp; Algorithms.</p>
+        <div class="status-row">
+          <span id="preview-status">Ready. Start typing to see the card change.</span>
+          <span id="preview-valid">Valid</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">Intelligent Web Designing (01AL0501) · Practical 2 · Local preview. Not a hosted site yet.</footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
